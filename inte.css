@@ -1,0 +1,507 @@
+/* ===== GERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #333;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.secao {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 28px;
+    color: #1e3a8a;
+}
+
+/* ===== BOTÕES ===== */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-azul {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.btn-azul:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-amarelo {
+    background-color: #facc15;
+    color: #333;
+}
+
+.btn-amarelo:hover {
+    background-color: #eab308;
+}
+
+.btn-verde {
+    background-color: #15803d;
+    color: #fff;
+}
+
+.btn-verde:hover {
+    background-color: #166534;
+}
+
+.btn-grande {
+    width: 100%;
+    padding: 12px;
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.logo {
+    color: #2563eb;
+}
+
+.logo span {
+    color: #ca8a04;
+}
+
+nav a {
+    color: #555;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* ===== BANNER ===== */
+.banner {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: #fff;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.banner h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.busca {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin: 30px auto 0;
+}
+
+.busca input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.busca .btn {
+    background-color: #facc15;
+    color: #333;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.filtro {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filtro:hover,
+.filtro.ativo {
+    background-color: #fff;
+    color: #1e3a8a;
+}
+
+/* ===== CARTÕES ===== */
+.contador {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 300px;
+    max-width: 100%;
+    background-color: #fff;
+    border-top: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.cartao.novo {
+    border-top-color: #facc15;
+    background-color: #fffbea;
+}
+
+.cartao h3 {
+    overflow-wrap: anywhere;
+}
+
+.foto {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+    flex-shrink: 0;
+}
+
+.profissao {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.cidade {
+    color: #777;
+    font-size: 14px;
+}
+
+.descricao {
+    font-size: 14px;
+    color: #555;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.etiqueta {
+    font-size: 12px;
+    background-color: #eee;
+    color: #666;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+.cartao .btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+.sem-resultado {
+    text-align: center;
+}
+
+.sem-resultado .btn {
+    margin-top: 15px;
+}
+
+/* ===== ESTRELAS ===== */
+.nota {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+}
+
+/* duas camadas de estrelas: a amarela fica por cima da cinza */
+.estrelas {
+    position: relative;
+    display: inline-block;
+    color: #ccc;
+    font-size: 19px;
+}
+
+.estrelas-cheias {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #f5b301;
+}
+
+/* ===== COMO FUNCIONA ===== */
+.como-funciona {
+    background-color: #fff;
+}
+
+.passos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.passo {
+    flex: 1;
+    text-align: center;
+}
+
+.passo span {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    border-radius: 50%;
+    background-color: #facc15;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* ===== CONVITE E RODAPÉ ===== */
+.convite {
+    background-color: #1e3a8a;
+    color: #fff;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.convite p {
+    margin: 10px 0 20px;
+}
+
+footer {
+    background-color: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* ===== MODAIS ===== */
+.modal {
+    width: 450px;
+    max-width: 95%;
+    max-height: 92vh;
+    margin: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal h2 {
+    text-align: center;
+    font-size: 21px;
+    color: #1e3a8a;
+    overflow-wrap: anywhere;
+}
+
+.fechar {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: #888;
+    cursor: pointer;
+}
+
+.fechar:hover {
+    color: #dc2626;
+}
+
+#form-cadastro {
+    display: flex;
+    flex-direction: column;
+    clear: both;
+}
+
+#form-cadastro label {
+    font-weight: 500;
+    font-size: 14px;
+    margin: 12px 0 4px;
+}
+
+#form-cadastro input,
+#form-cadastro select,
+#form-cadastro textarea {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: #fff;
+}
+
+#form-cadastro input:focus,
+#form-cadastro select:focus,
+#form-cadastro textarea:focus {
+    border-color: #2563eb;
+    outline: 2px solid #bfdbfe;
+}
+
+#form-cadastro small {
+    color: #777;
+}
+
+.erro {
+    color: #dc2626;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.perfil {
+    text-align: center;
+}
+
+.perfil .foto {
+    margin: 0 auto 10px;
+    clear: both;
+}
+
+.perfil-descricao {
+    margin: 15px 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.caixa-voto {
+    background-color: #f4f6fb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.votar button {
+    background: none;
+    border: none;
+    font-size: 36px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.votar button:hover {
+    transform: scale(1.2);
+}
+
+.votar button.marcada {
+    color: #f5b301;
+}
+
+.caixa-voto small {
+    display: block;
+    color: #666;
+}
+
+.aviso {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #15803d;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+/* ===== CELULAR ===== */
+@media (max-width: 700px) {
+    nav {
+        display: none;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .busca {
+        flex-direction: column;
+    }
+
+    .busca input {
+        flex: none;
+    }
+
+    .passos {
+        flex-direction: column;
+    }
+}
