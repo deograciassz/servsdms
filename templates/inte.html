@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servs Dms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='inte.css') }}">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header id="inicio">
+        <div class="container cabecalho">
+            <h2 class="logo">Servs <span>Dms</span></h2>
+            <nav>
+                <a href="#inicio">Início</a>
+                <a href="#profissionais">Profissionais</a>
+                <a href="#como-funciona">Como funciona</a>
+            </nav>
+            <button type="button" class="btn btn-amarelo abrir-cadastro">Quero trabalhar</button>
+        </div>
+    </header>
+
+    <!-- BANNER COM A PESQUISA -->
+    <section class="banner">
+        <h1>Precisando de uma mãozinha?</h1>
+        <p>Procura quem faz, dá uma olhada nas estrelas e chama a pessoa.</p>
+
+        <form id="form-busca" class="busca">
+            <input type="text" id="campo-busca" placeholder="Ex.: pedreiro, encanador" aria-label="Pesquisar profissão, nome ou cidade">
+            <button type="submit" class="btn btn-azul">Procurar</button>
+        </form>
+
+        <div id="filtros" class="filtros"></div>
+    </section>
+
+    <!-- LISTA DE PROFISSIONAIS -->
+    <main id="profissionais" class="container secao">
+        <h2 id="titulo-lista" class="titulo">A galera que resolve</h2>
+        <p id="contador" class="contador"></p>
+
+        <div id="lista" class="lista"></div>
+
+        <div id="sem-resultado" class="sem-resultado" hidden>
+            <h3>Ih, não achamos ninguém</h3>
+            <p>Tenta outra palavra, ou seja a primeira pessoa a oferecer esse serviço.</p>
+            <button type="button" class="btn btn-azul abrir-cadastro">Quero ser o primeiro</button>
+        </div>
+    </main>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="como-funciona secao">
+        <div class="container">
+            <h2 class="titulo">Como funciona</h2>
+            <div class="passos">
+                <div class="passo">
+                    <span>1</span>
+                    <h3>Procura</h3>
+                    <p>Digita a profissão que você está precisando.</p>
+                </div>
+                <div class="passo">
+                    <span>2</span>
+                    <h3>Escolhe</h3>
+                    <p>Olha as estrelas, a cidade e a descrição.</p>
+                </div>
+                <div class="passo">
+                    <span>3</span>
+                    <h3>Avalia</h3>
+                    <p>Depois do serviço, deixa a sua nota.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA PARA CADASTRO -->
+    <section class="convite">
+        <h2>Você também faz algum serviço?</h2>
+        <p>Coloca seu nome aqui pra galera te achar.</p>
+        <button type="button" class="btn btn-amarelo abrir-cadastro">Bora me cadastrar</button>
+    </section>
+
+    <footer>
+        <p>Servs Dms. Perfis marcados como "Exemplo" são apenas demonstração.</p>
+    </footer>
+
+    <!-- MODAL DE CADASTRO -->
+    <dialog id="modal-cadastro" class="modal">
+        <button type="button" class="fechar">X</button>
+        <h2>Conta pra gente o que você faz</h2>
+
+        <form id="form-cadastro">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" maxlength="60" placeholder="Ex.: Marcos Silva" required>
+
+            <label for="profissao">Profissão</label>
+            <input type="text" id="profissao" maxlength="40" placeholder="Ex.: Pedreiro" list="lista-profissoes" required>
+            <datalist id="lista-profissoes">
+                <option value="Pedreiro"></option>
+                <option value="Encanador"></option>
+                <option value="Eletricista"></option>
+                <option value="Pintor"></option>
+                <option value="Marceneiro"></option>
+                <option value="Jardineiro"></option>
+                <option value="Diarista"></option>
+                <option value="Mecânico"></option>
+            </datalist>
+
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" maxlength="50" placeholder="Ex.: Campinas" required>
+
+            <label for="estado">Estado</label>
+            <select id="estado" required>
+                <option value="">Selecione</option>
+            </select>
+
+            <label for="whatsapp">WhatsApp com DDD (opcional)</label>
+            <input type="tel" id="whatsapp" maxlength="20" placeholder="(19) 90000-0000">
+            <small>O número fica visível no seu perfil.</small>
+
+            <label for="descricao">Sobre você</label>
+            <textarea id="descricao" rows="4" maxlength="500" placeholder="Conte sua experiência e os serviços que você faz." required></textarea>
+
+            <p id="erro" class="erro"></p>
+
+            <button type="submit" class="btn btn-azul btn-grande">Publicar meu perfil</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL DO PERFIL -->
+    <dialog id="modal-perfil" class="modal perfil">
+        <button type="button" class="fechar">X</button>
+
+        <div id="perfil-foto" class="foto"></div>
+        <h2 id="perfil-nome"></h2>
+        <p id="perfil-profissao" class="profissao"></p>
+        <p id="perfil-cidade" class="cidade"></p>
+        <div id="perfil-nota"></div>
+        <p id="perfil-descricao" class="perfil-descricao"></p>
+
+        <div class="caixa-voto">
+            <strong>Sua avaliação</strong>
+            <div id="votar" class="votar">
+                <button type="button" aria-label="Dar 1 de 5 estrelas">&#9733;</button>
+                <button type="button" aria-label="Dar 2 de 5 estrelas">&#9733;</button>
+                <button type="button" aria-label="Dar 3 de 5 estrelas">&#9733;</button>
+                <button type="button" aria-label="Dar 4 de 5 estrelas">&#9733;</button>
+                <button type="button" aria-label="Dar 5 de 5 estrelas">&#9733;</button>
+            </div>
+            <small id="texto-voto"></small>
+        </div>
+
+        <a id="perfil-whatsapp" class="btn btn-verde btn-grande" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </dialog>
+
+    <div id="aviso" class="aviso" hidden></div>
+
+  <script src="{{ url_for('static', filename='inte.js') }}"></script>
+</body>
+</html>
